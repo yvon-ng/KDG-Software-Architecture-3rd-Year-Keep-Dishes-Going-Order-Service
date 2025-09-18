@@ -1,28 +1,28 @@
-import type {Dish} from "./domain/Dish.ts";
+import type {Order} from "./domain/Order.ts";
 
 const SERVER_URL = "http://localhost:8080";
-const DISHES_URL = SERVER_URL + "/api/dishes";
-const dishesTable = document.querySelector<HTMLDivElement>('#dishes')!;
+const ORDER_URL = SERVER_URL + "/api/orders";
+const ordersTable = document.querySelector<HTMLDivElement>('#orders')!;
 
-export async function fetchDishes(): Promise<Dish[]> {
-    const response = await (fetch(DISHES_URL));
+export async function fetchOrders(): Promise<Order[]> {
+    const response = await (fetch(ORDER_URL));
     if (response.ok) {
         return response.json();
     }
     return Promise.resolve([]);
 }
 
-function showDishes(dishes: Dish[]) {
-    dishesTable.innerHTML = dishes.map(dish => `
+function showOrders(orders: Order[]) {
+    ordersTable.innerHTML = orders.map(order => `
         <tr>
-        <td>${dish.id}</td>
-        <td>${dish.name}</td>
-        <td>${dish.price}</td>
+        <td>${order.id}</td>
+        <td>${order.name}</td>
+        <td>${order.price}</td>
     </tr>
     
 `).join();
 }
 
-export async function getAndShowDishes() {
-    showDishes(await fetchDishes());
+export async function getAndShowOrders() {
+    showOrders(await fetchOrders());
 }

@@ -1,3 +1,3 @@
-rootProject.name = "dish"
+rootProject.name = "order"
 
 include("backend", "frontend")
