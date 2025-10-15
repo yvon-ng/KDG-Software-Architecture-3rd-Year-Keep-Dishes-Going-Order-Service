@@ -1,0 +1,11 @@
+/build/
+
+/.idea/
+
+.gradle
+
+gradle
+
+/backend/src/main/resources/static/
+
+.idea
