@@ -1,6 +1,6 @@
-package be.kdg.sa.backend.domain.OrderRepository;
+package be.kdg.sa.backend.domain.order.orderRepository;
 
-import be.kdg.sa.backend.domain.Order.Order;
+import be.kdg.sa.backend.domain.order.Order;
 
 import java.util.Collection;
 

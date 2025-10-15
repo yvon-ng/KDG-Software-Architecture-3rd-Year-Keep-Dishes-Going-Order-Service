@@ -1,7 +1,7 @@
 package be.kdg.sa.backend.api;
 
 import be.kdg.sa.backend.application.orderService.OrderService;
-import be.kdg.sa.backend.domain.Order.Order;
+import be.kdg.sa.backend.domain.order.Order;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;

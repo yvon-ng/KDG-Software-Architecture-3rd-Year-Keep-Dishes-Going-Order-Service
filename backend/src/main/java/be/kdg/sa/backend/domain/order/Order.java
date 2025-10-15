@@ -1,4 +1,4 @@
-package be.kdg.sa.backend.domain.Order;
+package be.kdg.sa.backend.domain.order;
 
 import lombok.Getter;
 import lombok.ToString;

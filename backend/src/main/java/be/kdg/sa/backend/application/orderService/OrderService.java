@@ -1,7 +1,7 @@
 package be.kdg.sa.backend.application.orderService;
 
-import be.kdg.sa.backend.domain.Order.Order;
-import be.kdg.sa.backend.domain.OrderRepository.OrderRepository;
+import be.kdg.sa.backend.domain.order.Order;
+import be.kdg.sa.backend.domain.order.orderRepository.OrderRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;

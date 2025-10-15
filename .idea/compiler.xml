@@ -7,13 +7,19 @@
         <processorPath useClasspath="false">
           <entry name="$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.projectlombok/lombok/1.18.38/57f8f5e02e92a30fd21b80cbd426a4172b5f8e29/lombok-1.18.38.jar" />
         </processorPath>
-        <module name="dish.backend.main" />
+        <module name="order.backend.main" />
       </profile>
     </annotationProcessing>
-    <bytecodeTargetLevel>
+    <bytecodeTargetLevel target="21">
       <module name="backend" target="21" />
       <module name="backend.main" target="21" />
       <module name="backend.test" target="21" />
+      <module name="dish" target="23" />
+      <module name="dish.backend" target="21" />
+      <module name="dish.backend.main" target="21" />
+      <module name="dish.backend.test" target="21" />
+      <module name="dish.main" target="23" />
+      <module name="dish.test" target="23" />
     </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
@@ -24,6 +30,9 @@
       <module name="dish.backend" options="-parameters" />
       <module name="dish.backend.main" options="-parameters" />
       <module name="dish.backend.test" options="-parameters" />
+      <module name="order.backend" options="-parameters" />
+      <module name="order.backend.main" options="-parameters" />
+      <module name="order.backend.test" options="-parameters" />
     </option>
   </component>
 </project>
