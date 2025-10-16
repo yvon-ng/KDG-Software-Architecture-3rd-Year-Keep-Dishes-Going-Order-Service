@@ -1,4 +1,4 @@
-import type {Order} from "./domain/Order.ts";
+import type {Order} from "../domain/Order.ts";
 
 const SERVER_URL = "http://localhost:8080";
 const ORDER_URL = SERVER_URL + "/api/orders";
