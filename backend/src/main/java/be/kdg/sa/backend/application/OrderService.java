@@ -1,4 +1,4 @@
-package be.kdg.sa.backend.application.orderService;
+package be.kdg.sa.backend.application;
 
 import be.kdg.sa.backend.domain.order.Order;
 import be.kdg.sa.backend.domain.order.orderRepository.OrderRepository;
