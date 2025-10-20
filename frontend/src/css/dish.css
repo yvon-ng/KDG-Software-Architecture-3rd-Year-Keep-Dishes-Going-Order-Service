@@ -1,0 +1,87 @@
+.dish-list {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    animation: fadeIn 0.4s ease forwards;
+
+}
+
+.dish-card {
+    max-width: 200px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    padding: 1rem 1.5rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+.dish-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.dish-name {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.dish-description {
+    color: gray;
+    font-size: 0.9rem;
+    min-height: 4rem;
+}
+.dish-price {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #e67e22;
+}
+
+.dish-preparation-time {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #555;
+    margin: 0.5rem 0;
+}
+
+.dish-preparation-time span {
+    font-weight: 600; /* make the number stand out */
+    color: #222;
+}
+.dish-preparation-time::before {
+    content: "⏱ "; /* adds a clock icon */
+    color: #e67e22; /* accent color for the icon */
+    margin-right: 0.2rem;
+}
+
+.isAvailable.available {
+    color: green;
+    font-weight: bold;
+}
+
+.isAvailable.not_available {
+    color: red;
+    font-weight: bold;
+}
+
+.isAvailable.out_of_stock {
+    color: gray;
+    font-weight: bold;
+}
+
+.dish-tag {
+    display: inline-block;
+    background-color: #f3f3f3;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border-radius: 10px;
+    padding: 0.25rem 0.6rem;
+    margin: 0.25rem 0.25rem 0.25rem 0;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dish-tag:hover {
+    background-color: #e67e22;
+    color: #fff;
+    cursor: default;
+}
