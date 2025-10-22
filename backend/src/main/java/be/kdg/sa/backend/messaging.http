@@ -1,2 +1,17 @@
+### ADD NEW ORDER
 POST http://localhost:8085/api/orders
+Content-Type: application/json
+Accept: application/json
 
+{
+  "restaurantId": "a1111111-0000-0000-0000-000000000002",
+  "status": "PLACED",
+  "currency": "EUR",
+  "amount": 12.2,
+  "items": [
+    {
+      "dishId": "d6666666-0000-0000-0000-000000000006",
+      "quantity": 2
+    }
+  ]
+}

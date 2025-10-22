@@ -5,10 +5,10 @@ import lombok.Getter;
 
 import java.math.BigDecimal;
 
+
 @Getter
 @AllArgsConstructor
 public class Dish {
-//    private DishId id;
     private String name;
     private String description;
     private BigDecimal price;
