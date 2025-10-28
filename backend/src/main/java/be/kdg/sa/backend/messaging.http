@@ -15,3 +15,37 @@ Accept: application/json
     }
   ]
 }
+
+### CREATE NEW BASKET
+POST http://localhost:8085/api/basket?restaurantId=a1111111-0000-0000-0000-000000000002&guestId=cccccccc-0000-0000-0000-000000000000
+Content-Type: application/json
+Accept: application/json
+
+
+### ADD DISH TO BASKET
+POST http://localhost:8085/api/basket/items
+Content-Type: application/json
+Accept: application/json
+
+{
+  "basketId": "f75602ca-5309-47d5-9a32-6f683bd1216a",
+  "customerId": "",
+  "restaurantId": "",
+  "dishName": "Grilled Salmon",
+  "quantity": 2
+}
+
+### ADD DISH TO BASKET
+GET http://localhost:8085/api/dishes/restaurant/a1111111-0000-0000-0000-000000000001/Caesar%20Salad
+
+#Content-Type: application/json
+#Accept: application/json
+#
+#{
+#  "basketId": "f75602ca-5309-47d5-9a32-6f683bd1216a",
+#  "customerId": "",
+#  "restaurantId": "",
+#  "dishName": "Grilled Salmon",
+#  "quantity": 2
+#}
+

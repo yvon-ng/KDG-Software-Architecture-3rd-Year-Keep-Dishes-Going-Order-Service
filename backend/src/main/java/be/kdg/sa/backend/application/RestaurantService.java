@@ -1,6 +1,6 @@
 package be.kdg.sa.backend.application;
 
-import be.kdg.sa.backend.infrastructure.ExternalRestaurantCatalog;
+import be.kdg.sa.backend.infrastructure.restaurant.ExternalRestaurantCatalog;
 import be.kdg.sa.backend.domain.restaurant.Restaurant;
 import org.springframework.stereotype.Service;
 

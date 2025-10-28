@@ -1,4 +1,4 @@
-package be.kdg.sa.backend.domain.dish;
+package be.kdg.sa.backend.infrastructure.dish;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;

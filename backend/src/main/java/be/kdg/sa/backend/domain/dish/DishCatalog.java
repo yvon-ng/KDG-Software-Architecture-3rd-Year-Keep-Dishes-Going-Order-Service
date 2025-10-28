@@ -6,4 +6,6 @@ import java.util.UUID;
 
 public interface DishCatalog {
     Collection<Dish> getAllDishesByRestaurantId(UUID restaurantId);
+
+    Dish getDishByRestaurantIdAndName(UUID restaurantId, String dishName);
 }

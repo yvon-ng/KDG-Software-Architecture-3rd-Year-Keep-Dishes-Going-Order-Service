@@ -3,7 +3,6 @@
     flex-direction: row;
     gap: 1rem;
     animation: fadeIn 0.4s ease forwards;
-
 }
 
 .dish-card {
@@ -84,4 +83,84 @@
     background-color: #e67e22;
     color: #fff;
     cursor: default;
+}
+
+.basket-sidebar {
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: 320px; /* match margin space in dish-list */
+    height: 100%;
+    background-color: white; /* match dish-card bg */
+    border-left: 1px solid #ddd;
+    box-shadow: -2px 0 12px rgba(0, 0, 0, 0.08); /* subtle shadow like cards */
+    padding: 1.5rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    animation: fadeInRight 0.4s ease forwards;
+}
+
+/* Basket Header */
+.basket-sidebar h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+/* Basket Items List */
+#basket-items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* Single Basket Item */
+.basket-item {
+    background-color: #f3f3f3;
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1rem;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.basket-item:hover {
+    background-color: #e67e22;
+    color: white;
+    cursor: pointer;
+}
+
+/* Basket Footer */
+.basket-footer {
+    margin-top: auto;
+    margin-bottom: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#checkout-btn {
+    padding: 0.5rem 1rem;
+    background-color: #e67e22;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#checkout-btn:hover {
+    background-color: #d5721c;
+}
+
+/* Adjust dish list spacing */
+.dish-list {
+    margin-right: 340px; /* leave space for the slightly wider basket */
 }

@@ -10,7 +10,6 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/dishes")
-@CrossOrigin(origins = "http://localhost:5173") // TODO put in a global config file
 public class DishController {
     private final DishService dishService;
 
@@ -21,5 +20,10 @@ public class DishController {
     @GetMapping("/restaurant/{id}")
     public ResponseEntity<Collection<Dish>> getDishesByRestaurantId(@PathVariable UUID id){
         return ResponseEntity.ok(dishService.getDishesByRestaurantId(id));
+    }
+
+    @GetMapping("/restaurant/{id}/{name}")
+    public ResponseEntity<Dish> getDishByRestaurantIdAndName(@PathVariable UUID id, @PathVariable String name){
+        return ResponseEntity.ok(dishService.getDishByRestaurantIdAndName(id, name));
     }
 }

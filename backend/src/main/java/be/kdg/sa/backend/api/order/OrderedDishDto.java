@@ -5,10 +5,10 @@ import org.jmolecules.ddd.annotation.ValueObject;
 
 @ValueObject
 public record OrderedDishDto(
-        String dishId,
+        String dishName,
         int quantity
 ) {
     public static OrderedDishDto fromDomain(OrderedDish orderedDish) {
-        return new OrderedDishDto(orderedDish.getDishId().toString(), orderedDish.getQuantity());
+        return new OrderedDishDto(orderedDish.getDishName(), orderedDish.getQuantity());
     }
 }

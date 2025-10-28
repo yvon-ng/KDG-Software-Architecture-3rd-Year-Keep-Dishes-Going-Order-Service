@@ -38,31 +38,32 @@ dependencies {
     testImplementation ("org.springframework.amqp:spring-rabbit-test")
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
     runtimeOnly("org.postgresql:postgresql")
-}
+    implementation("me.paulschwarz:spring-dotenv:4.0.0")
+    }
 
 tasks.withType<Test> {
     useJUnitPlatform()
 }
 
-val webAppDir = "./src/main/resources/static"
-
-tasks.register<Copy>("installWebApp"){
-    group="build"
-    dependsOn(":frontend:build")
-    from("../frontend/dist")
-    into(webAppDir)
-}
-
-tasks.processResources{
-    dependsOn("installWebApp")
-}
-
-tasks.register<Delete>("cleanWebApp"){
-    group="build"
-    description="Cleans the web app from resource/static"
-    delete(webAppDir)
-}
-
-tasks.clean {
-    dependsOn("cleanWebApp")
-}
+//val webAppDir = "./src/main/resources/static"
+//
+//tasks.register<Copy>("installWebApp"){
+//    group="build"
+//    dependsOn(":frontend:build")
+//    from("../frontend/dist")
+//    into(webAppDir)
+//}
+//
+//tasks.processResources{
+//    dependsOn("installWebApp")
+//}
+//
+//tasks.register<Delete>("cleanWebApp"){
+//    group="build"
+//    description="Cleans the web app from resource/static"
+//    delete(webAppDir)
+//}
+//
+//tasks.clean {
+//    dependsOn("cleanWebApp")
+//}

@@ -1,7 +1,7 @@
 package be.kdg.sa.backend.application;
 
 import be.kdg.sa.backend.domain.dish.Dish;
-import be.kdg.sa.backend.domain.dish.ExternalDishCatalog;
+import be.kdg.sa.backend.infrastructure.dish.ExternalDishCatalog;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
@@ -17,5 +17,9 @@ public class DishService {
 
     public Collection<Dish> getDishesByRestaurantId(UUID restaurantId) {
         return externalDishCatalog.getAllDishesByRestaurantId(restaurantId);
+    }
+
+    public Dish getDishByRestaurantIdAndName(UUID restaurantId, String dishName) {
+        return externalDishCatalog.getDishByRestaurantIdAndName(restaurantId, dishName);
     }
 }

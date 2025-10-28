@@ -16,7 +16,6 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/orders")
-//@CrossOrigin(originPatterns = "http://localhost:[*]")
 public class OrderController {
     private final OrderService orderService;
     private final RabbitTemplate rabbitTemplate;
@@ -31,12 +30,12 @@ public class OrderController {
         return orderService.getAllOrders();
     }
 
-    @PostMapping
-    ResponseEntity<OrderDto> placeOrder(@RequestBody AddOrderDto dto) {
-        final Order order = orderService.addOrder(dto.restaurantId, dto.currency, dto.amount, dto.items);
-        this.rabbitTemplate.convertAndSend(RabbitMQTopology.EXCHANGE_NAME, "order.placed.test", dto);
-        return ResponseEntity.status(HttpStatus.CREATED).body(OrderDto.fromDomain(order));
-    }
+//    @PostMapping
+//    ResponseEntity<OrderDto> placeOrder(@RequestBody AddOrderDto dto) {
+//        final Order order = orderService.addOrder(dto.restaurantId, dto.currency, dto.amount, dto.items);
+//        this.rabbitTemplate.convertAndSend(RabbitMQTopology.EXCHANGE_NAME, "order.placed.test", dto);
+//        return ResponseEntity.status(HttpStatus.CREATED).body(OrderDto.fromDomain(order));
+//    }
 
     public record AddOrderDto(
             UUID restaurantId,

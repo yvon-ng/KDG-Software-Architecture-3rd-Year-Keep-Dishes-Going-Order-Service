@@ -5,7 +5,6 @@ import org.jmolecules.ddd.annotation.ValueObject;
 
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.UUID;
 
 @ValueObject
 public record OrderDto(
@@ -14,6 +13,6 @@ public record OrderDto(
         List<OrderedDishDto> items
 ) {
     public static OrderDto fromDomain(Order order) {
-        return new OrderDto(order.getMoney().currency().getCurrencyCode().toString(), order.getMoney().amount() , order.getItems().stream().map(OrderedDishDto::fromDomain).toList());
+        return new OrderDto(order.getMoney().currency().getCurrencyCode().toString(), order.getMoney().amount() , order.getBasket().getBasketItems().stream().map(OrderedDishDto::fromDomain).toList());
     }
 }

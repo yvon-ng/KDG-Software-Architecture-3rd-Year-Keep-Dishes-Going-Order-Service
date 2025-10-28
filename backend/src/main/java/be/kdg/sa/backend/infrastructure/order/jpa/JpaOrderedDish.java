@@ -9,24 +9,24 @@ import java.util.UUID;
 
 @Embeddable
 public class JpaOrderedDish {
-    private UUID dishId;
+    private String dishName;
     private int quantity;
 
     protected JpaOrderedDish() {
     }
 
-    public JpaOrderedDish(UUID dishId, int quantity) {
-        this.dishId = dishId;
+    public JpaOrderedDish(String dishName, int quantity) {
+        this.dishName = dishName;
         this.quantity = quantity;
     }
 
     public static List<JpaOrderedDish> fromDomain(List<OrderedDish> items) {
         return items.stream()
-                .map(item -> new JpaOrderedDish(item.getDishId(), item.getQuantity()))
+                .map(item -> new JpaOrderedDish(item.getDishName(), item.getQuantity()))
                 .toList();
     }
 
     public OrderedDish toDomain() {
-        return new OrderedDish(dishId, quantity);
+        return new OrderedDish(dishName, quantity);
     }
 }

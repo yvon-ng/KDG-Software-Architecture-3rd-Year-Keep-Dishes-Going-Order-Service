@@ -12,7 +12,6 @@ import java.util.Collection;
 
 @RestController
 @RequestMapping("/api/restaurants")
-@CrossOrigin(origins = "http://localhost:5173") // TODO put in a global config file
 public class RestaurantController {
     private final RestaurantService restaurantService;
 
