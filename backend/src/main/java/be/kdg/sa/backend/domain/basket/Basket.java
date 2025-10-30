@@ -2,18 +2,20 @@ package be.kdg.sa.backend.domain.basket;
 
 import be.kdg.sa.backend.domain.costumer.CustomerId;
 import be.kdg.sa.backend.domain.order.OrderedDish;
+import jakarta.persistence.Id;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import org.jmolecules.ddd.annotation.AggregateRoot;
+import org.jmolecules.ddd.annotation.Entity;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-@AggregateRoot
+@Entity
 @AllArgsConstructor
 @Getter
 public class Basket {
+    @Id
     private BasketId id;
     private CustomerId customerId;
     private UUID restaurantId;

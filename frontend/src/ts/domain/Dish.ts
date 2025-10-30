@@ -4,6 +4,6 @@ export type Dish = {
     price: number,
     preparationTime: number,
     category: string,
-    tag: string,
+    tags: string[],
     availability: string
 }

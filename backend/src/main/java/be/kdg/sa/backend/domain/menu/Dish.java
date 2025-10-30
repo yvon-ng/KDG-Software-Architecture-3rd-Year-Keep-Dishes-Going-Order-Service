@@ -1,9 +1,10 @@
-package be.kdg.sa.backend.domain.dish;
+package be.kdg.sa.backend.domain.menu;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 
 @Getter
@@ -14,6 +15,6 @@ public class Dish {
     private BigDecimal price;
     private int preparationTime;
     private String category;
-    private String tag;
+    private List<String> tags;
     private String availability;
 }

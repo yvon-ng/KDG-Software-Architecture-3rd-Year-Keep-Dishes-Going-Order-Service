@@ -1,6 +1,7 @@
 .dish-list {
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     gap: 1rem;
     animation: fadeIn 0.4s ease forwards;
 }
@@ -160,7 +161,11 @@
     background-color: #d5721c;
 }
 
-/* Adjust dish list spacing */
+ /*Adjust dish list spacing */
 .dish-list {
     margin-right: 340px; /* leave space for the slightly wider basket */
+}
+
+.menu-name {
+    font-size: 2rem;
 }

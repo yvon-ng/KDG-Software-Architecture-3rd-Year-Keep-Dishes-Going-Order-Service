@@ -1,9 +1,6 @@
 package be.kdg.sa.backend.api.basket;
 
 import be.kdg.sa.backend.application.BasketService;
-import be.kdg.sa.backend.domain.basket.BasketId;
-import be.kdg.sa.backend.domain.costumer.CustomerId;
-import be.kdg.sa.backend.domain.dish.Dish;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;

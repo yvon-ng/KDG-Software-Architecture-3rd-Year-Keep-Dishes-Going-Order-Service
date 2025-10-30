@@ -1,9 +1,10 @@
 package be.kdg.sa.backend.infrastructure.dish;
 
 
-import be.kdg.sa.backend.domain.dish.Dish;
-import be.kdg.sa.backend.domain.dish.DishCatalog;
+import be.kdg.sa.backend.domain.menu.Dish;
+import be.kdg.sa.backend.domain.menu.MenuCatalog;
 import be.kdg.sa.backend.config.KeycloakTokenProvider;
+import be.kdg.sa.backend.domain.menu.Menu;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
@@ -14,26 +15,26 @@ import java.util.Collections;
 import java.util.UUID;
 
 @Component
-public class ExternalDishCatalog implements DishCatalog {
+public class ExternalMenuCatalog implements MenuCatalog {
     private final RestClient restClient;
     private final KeycloakTokenProvider tokenProvider;
 
-    public ExternalDishCatalog(@Qualifier("dishCatalogApi") RestClient restClient, KeycloakTokenProvider tokenProvider) {
+    public ExternalMenuCatalog(@Qualifier("dishCatalogApi") RestClient restClient, KeycloakTokenProvider tokenProvider) {
         this.restClient = restClient;
         this.tokenProvider = tokenProvider;
     }
 
     @Override
-    public Collection<Dish> getAllDishesByRestaurantId(UUID restaurantId) {
+    public Collection<Menu> getAllMenusByRestaurantId(UUID restaurantId) {
         try {
             String token = tokenProvider.getAccessToken();
 
-            Dish[] response = restClient
+            Menu[] response = restClient
                     .get()
                     .uri("/restaurant/" + restaurantId)
                     .header("Authorization", "Bearer " + token)
                     .retrieve()
-                    .body(Dish[].class);
+                    .body(Menu[].class);
             return response != null ? Arrays.asList(response) : Collections.emptyList();
         } catch (Exception e) {
             throw new RuntimeException("Error retrieving dishes from external catalog", e);

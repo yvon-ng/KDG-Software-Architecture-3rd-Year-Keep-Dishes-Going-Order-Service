@@ -49,3 +49,6 @@ GET http://localhost:8085/api/dishes/restaurant/a1111111-0000-0000-0000-00000000
 #  "quantity": 2
 #}
 
+### GET MENUS OF RESTAURANT
+GET http://localhost:8085/api/menus/restaurant/a1111111-0000-0000-0000-000000000002
+
