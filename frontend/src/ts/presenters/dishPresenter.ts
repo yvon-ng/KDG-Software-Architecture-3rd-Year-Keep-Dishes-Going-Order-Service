@@ -1,6 +1,6 @@
-import { SERVER_URL } from "./restaurantPresenter.ts";
+import {SERVER_URL} from "./restaurantPresenter.ts";
 import "../../css/dish.css";
-import type { Menu } from "../domain/Menu.ts";
+import type {Menu} from "../domain/Menu.ts";
 
 const dishesTable = document.querySelector<HTMLDivElement>('#dishes')!;
 const queryString = window.location.search;
@@ -13,7 +13,14 @@ const basketItemsList = document.querySelector<HTMLUListElement>('#basket-items'
 const basketTotal = document.querySelector<HTMLSpanElement>('#basket-total')!;
 const checkoutButton = document.querySelector<HTMLButtonElement>('#checkout-btn')!;
 
-let basket: { name: string; price: number }[] = [];
+type BasketItem = {
+    dishName: string;
+    quantity: number;
+    price: number;
+};
+
+
+let basket: BasketItem[] = [];
 
 export async function fetchDishesOfRestaurant(id: string): Promise<Menu[]> {
     const response = await fetch(SERVER_URL + `/api/menus/restaurant/${id}`);
@@ -35,7 +42,7 @@ function showDishes(menus: Menu[]) {
             const tagsHtml = dish.tags.map(t => `<span>${t}</span>`).join('');
 
             return `
-                <div class="dish-card" data-name="${dish.name}" data-price="${dish.price}">
+                <div class="dish-card" data-dish-name="${dish.name}" data-price="${dish.price}" data-availability="${dish.availability.toLowerCase()}">
                     <div>
                         <p class="isAvailable ${dish.availability.toLowerCase()}">${availabilityText}</p>
                         <h4 class="dish-name">${dish.name}</h4>
@@ -64,53 +71,70 @@ function showDishes(menus: Menu[]) {
 
     document.querySelectorAll<HTMLDivElement>('.dish-card').forEach(card => {
         card.addEventListener('click', () => {
-            const name = card.dataset.name!;
-            const price = parseFloat(card.dataset.price!);
-            addToBasket(name, price);
+            const availability = card.dataset.availability!;
+            if (availability === 'available') {
+                const name = card.dataset.dishName!;
+                const price = parseFloat(card.dataset.price!);
+                addToBasket(name, price);
+            }
         });
     });
 }
 
-function addToBasket(name: string, price: number) {
-    basket.push({ name, price });
+function addToBasket(dishName: string, price: number) {
+    const existing = basket.find(item => item.dishName === dishName);
+    if (existing) {
+        existing.quantity++;
+    } else {
+        basket.push({dishName, price, quantity: 1});
+    }
     renderBasket();
 }
 
+function removeFromBasket(name: string) {
+    basket = basket.filter(item => item.dishName !== name);
+    renderBasket();
+}
+
+
 function renderBasket() {
     basketItemsList.innerHTML = basket.map(item => `
-        <li class="basket-item">
-            <span>${item.name}</span>
-            <span>€ ${item.price.toFixed(2)}</span>
+        <li class="basket-item" data-dish-name="${item.dishName}">
+            <span>${item.dishName} × ${item.quantity}</span>
+            <span>€ ${(item.price * item.quantity).toFixed(2)}</span>
         </li>
     `).join('');
 
-    const total = basket.reduce((sum, item) => sum + item.price, 0);
+    const total = basket.reduce((sum, item) => sum + item.price * item.quantity, 0);
     basketTotal.textContent = total.toFixed(2);
 
     document.querySelectorAll<HTMLLIElement>('.basket-item').forEach(itemEl => {
         itemEl.addEventListener('click', () => {
-            const index = parseInt(itemEl.dataset.index!);
-            removeFromBasket(index);
+            const name = itemEl.dataset.dishName!;
+            removeFromBasket(name);
         });
     });
-}
-
-function removeFromBasket(index: number) {
-    basket.splice(index, 1);
-    renderBasket();
 }
 
 checkoutButton.addEventListener('click', () => {
     handleCheckout();
 })
 
-function handleCheckout() {
-
-    window.location.href = `../../../src/pages/confirmOrder.html`;
+async function handleCheckout() {
+    const guestId = "11111111-1111-1111-1111-111111111111"; // replace with actual logged-in user ID
+    await postBasket(guestId, restaurantId);
+    window.location.href = `../../../src/pages/confirmOrder.html?customerId=${guestId}&restaurantId=${restaurantId}`;
 }
 
-export async function postBasket(){
-    const response = await fetch(SERVER_URL + `/api/menus/restaurant/${id}`); //TODO
+export async function postBasket(guestId: string, restaurantId: string) {
+    const response = await fetch(SERVER_URL + `/api/baskets?customerId=${guestId}&restaurantId=${restaurantId}`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(basket)
+    });
+
     if (response.ok) {
         return response.json();
     }

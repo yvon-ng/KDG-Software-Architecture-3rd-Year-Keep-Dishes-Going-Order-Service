@@ -161,11 +161,15 @@
     background-color: #d5721c;
 }
 
- /*Adjust dish list spacing */
 .dish-list {
     margin-right: 340px; /* leave space for the slightly wider basket */
 }
 
 .menu-name {
     font-size: 2rem;
+}
+
+.dish-card:not(:has(.isAvailable.available)) {
+    opacity: 0.6;
+    pointer-events: none;
 }

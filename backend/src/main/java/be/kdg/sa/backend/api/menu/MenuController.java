@@ -1,4 +1,4 @@
-package be.kdg.sa.backend.api;
+package be.kdg.sa.backend.api.menu;
 
 import be.kdg.sa.backend.application.MenuService;
 import be.kdg.sa.backend.domain.menu.Dish;

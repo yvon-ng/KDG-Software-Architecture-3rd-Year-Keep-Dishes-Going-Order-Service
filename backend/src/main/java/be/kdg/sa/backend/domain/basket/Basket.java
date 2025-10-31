@@ -25,10 +25,12 @@ public class Basket {
         basketItems.add(orderedDish);
     }
 
-    public Basket(BasketId id, CustomerId customerId, UUID restaurantId) {
-        this.id = id;
-        this.customerId = customerId;
-        this.restaurantId = restaurantId;
-        basketItems = new ArrayList<>();
-    }
+//    public Basket(BasketId id, CustomerId customerId, UUID restaurantId, List<OrderedDish> basketItems) {
+//        this.id = id;
+//        this.customerId = customerId;
+//        this.restaurantId = restaurantId;
+//        this.basketItems = basketItems;
+//    }
+
+
 }

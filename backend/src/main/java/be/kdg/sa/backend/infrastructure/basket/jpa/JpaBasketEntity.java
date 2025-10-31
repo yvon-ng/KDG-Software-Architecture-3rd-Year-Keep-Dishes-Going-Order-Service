@@ -21,7 +21,7 @@ public class JpaBasketEntity {
     private UUID customerId;
     private UUID restaurantId;
 
-    @ElementCollection
+    @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(
             name = "basket_items",
             joinColumns = @JoinColumn(name = "basket_id")

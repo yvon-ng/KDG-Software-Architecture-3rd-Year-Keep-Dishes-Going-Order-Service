@@ -1,4 +1,4 @@
-package be.kdg.sa.backend.infrastructure.dish;
+package be.kdg.sa.backend.infrastructure.menu;
 
 
 import be.kdg.sa.backend.domain.menu.Dish;
@@ -19,7 +19,7 @@ public class ExternalMenuCatalog implements MenuCatalog {
     private final RestClient restClient;
     private final KeycloakTokenProvider tokenProvider;
 
-    public ExternalMenuCatalog(@Qualifier("dishCatalogApi") RestClient restClient, KeycloakTokenProvider tokenProvider) {
+    public ExternalMenuCatalog(@Qualifier("menuCatalogApi") RestClient restClient, KeycloakTokenProvider tokenProvider) {
         this.restClient = restClient;
         this.tokenProvider = tokenProvider;
     }
