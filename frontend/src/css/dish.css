@@ -92,11 +92,14 @@
     top: 0;
     width: 320px; /* match margin space in dish-list */
     height: 100%;
-    border-left: 1px solid #ddd;
     padding: 1.5rem;
-    overflow-y: auto;
     display: flex;
     flex-direction: column;
+    max-width: 500px;
+    margin: 2rem auto;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     animation: fadeInRight 0.4s ease forwards;
 }
 
@@ -114,8 +117,14 @@
 }
 
 .basket-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     background-color: #f3f3f3;
     font-size: 1rem;
+    list-style: none;
+    border-radius: 8px;
+    padding: 0.8rem;
     transition: background-color 0.2s ease, transform 0.2s ease;
 }
 

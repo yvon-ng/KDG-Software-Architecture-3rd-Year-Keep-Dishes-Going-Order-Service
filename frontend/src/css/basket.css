@@ -1,4 +1,4 @@
-#basket {
+.basket-container {
     max-width: 500px;
     margin: 2rem auto;
     padding: 1rem;
@@ -6,6 +6,10 @@
     border-radius: 12px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     animation: fadeIn 0.4s ease forwards;
+}
+
+#basket {
+    margin-bottom: 1.5rem; /* space between basket and button */
 }
 
 h1 {
@@ -47,8 +51,40 @@ h1 {
     font-weight: 800;
 }
 
-.text-muted {
-    color: #6c757d;
-    font-size: 0.875rem;
-    font-weight: 400;
+
+.basket-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3rem;
+    gap: 1rem;
+}
+
+#place-order-btn {
+    padding: 0.75rem 2rem;
+    background-color: #e67e22;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+#place-order-btn:hover {
+    background-color: #d5721c;
+}
+
+#cancel-order-btn {
+    padding: 0.75rem 2rem;
+    background-color: #aaa;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+#cancel-order-btn:hover {
+    background-color: #959595;
 }

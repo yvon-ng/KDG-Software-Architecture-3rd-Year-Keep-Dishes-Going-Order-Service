@@ -4,6 +4,12 @@ body {
     margin: 2rem;
 }
 
+.text-muted {
+    color: #6c757d;
+    font-size: 0.875rem;
+    font-weight: 400;
+}
+
 @keyframes fadeIn {
     from {
         opacity: 0;
