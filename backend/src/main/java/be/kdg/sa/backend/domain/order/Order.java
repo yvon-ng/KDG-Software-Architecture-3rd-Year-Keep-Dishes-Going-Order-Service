@@ -1,22 +1,19 @@
 package be.kdg.sa.backend.domain.order;
 
+import be.kdg.sa.backend.domain.basket.Basket;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.ToString;
 
+import java.sql.Timestamp;
+
+@AllArgsConstructor
 @Getter
 @ToString
 public class Order {
-    private int id;
-    private String name;
-    private String description;
-    private double totalPrice;
-
-    public Order(int id, String name, double totalPrice, String description) {
-        this.id = id;
-        this.name = name;
-        this.totalPrice = totalPrice;
-        this.description = description;
-    }
-
-
+    private OrderId id;
+    private Timestamp time;
+    private OrderStatus status;
+    private Money money;
+    private Basket basket;
 }

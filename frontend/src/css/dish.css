@@ -1,0 +1,172 @@
+.dish-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1rem;
+    animation: fadeIn 0.4s ease forwards;
+}
+
+.dish-card {
+    max-width: 200px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    padding: 1rem 1.5rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+.dish-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.dish-name {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.dish-description {
+    color: gray;
+    font-size: 0.9rem;
+    min-height: 4rem;
+}
+.dish-price {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #e67e22;
+}
+
+.dish-preparation-time {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #555;
+    margin: 0.5rem 0;
+}
+
+.dish-preparation-time span {
+    font-weight: 600;
+    color: #222;
+}
+.dish-preparation-time::before {
+    content: "⏱ ";
+    color: #e67e22;
+    margin-right: 0.2rem;
+}
+
+.isAvailable.available {
+    color: green;
+    font-weight: bold;
+}
+
+.isAvailable.not_available {
+    color: red;
+    font-weight: bold;
+}
+
+.isAvailable.out_of_stock {
+    color: gray;
+    font-weight: bold;
+}
+
+.dish-tag {
+    display: inline-block;
+    background-color: #f3f3f3;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border-radius: 10px;
+    padding: 0.25rem 0.6rem;
+    margin: 0.25rem 0.25rem 0.25rem 0;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dish-tag:hover {
+    background-color: #e67e22;
+    color: #fff;
+    cursor: default;
+}
+
+.basket-sidebar {
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: 320px; /* match margin space in dish-list */
+    height: 100%;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    max-width: 500px;
+    margin: 2rem auto;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    animation: fadeInRight 0.4s ease forwards;
+}
+
+.basket-sidebar h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+#basket-items {
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.basket-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f3f3f3;
+    font-size: 1rem;
+    list-style: none;
+    border-radius: 8px;
+    padding: 0.8rem;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.basket-item:hover {
+    background-color: #e67e22;
+    color: white;
+    cursor: pointer;
+}
+
+.basket-footer {
+    margin-top: auto;
+    margin-bottom: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#checkout-btn {
+    padding: 0.5rem 1rem;
+    background-color: #e67e22;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#checkout-btn:hover {
+    background-color: #d5721c;
+}
+
+.dish-list {
+    margin-right: 340px; /* leave space for the slightly wider basket */
+}
+
+.menu-name {
+    font-size: 2rem;
+}
+
+.dish-card:not(:has(.isAvailable.available)) {
+    opacity: 0.6;
+    pointer-events: none;
+}
