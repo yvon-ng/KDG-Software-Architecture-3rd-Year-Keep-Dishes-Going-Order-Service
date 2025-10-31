@@ -2,11 +2,9 @@ package be.kdg.sa.backend.infrastructure.order.jpa;
 
 import be.kdg.sa.backend.domain.order.OrderedDish;
 import jakarta.persistence.Embeddable;
-import jakarta.persistence.Table;
 
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.UUID;
 
 @Embeddable
 public class JpaOrderedDish {

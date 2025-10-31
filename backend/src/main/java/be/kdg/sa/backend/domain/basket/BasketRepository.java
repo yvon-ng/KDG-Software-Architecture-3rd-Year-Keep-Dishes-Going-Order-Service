@@ -1,6 +1,5 @@
 package be.kdg.sa.backend.domain.basket;
 
-import be.kdg.sa.backend.api.basket.BasketDto;
 import be.kdg.sa.backend.domain.costumer.CustomerId;
 
 import java.util.Optional;

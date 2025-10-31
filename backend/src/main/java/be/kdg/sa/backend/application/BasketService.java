@@ -39,14 +39,4 @@ public class BasketService {
         return basketRepository.getBasketByUserAndRestaurantBasket(customerIdEntity, restaurantId)
                 .orElseThrow(() -> new NotFoundException("Basket not found with customerId: '" + customerId + "' and restaurantId: " + restaurantId));
     }
-
-//    public void addToBasket(UUID id, /*UUID customerId,*/ UUID restaurantId, String dishName, int quantity, BigDecimal price) {
-//        BasketId basketId = new BasketId(id);
-////        CustomerId customerIdEntity = new CustomerId(customerId);
-//        Dish dish = menuService.getDishByRestaurantIdAndName(restaurantId, dishName);
-//        OrderedDish orderedDish = new OrderedDish(dish.getName(), quantity, price);
-//        Basket basket = basketRepository.getBasket(basketId).orElseThrow(() -> new NotFoundException("Basket Not Found with id: " + basketId));
-//        basket.addItem(orderedDish);
-//        basketRepository.save(basket);
-//    }
 }

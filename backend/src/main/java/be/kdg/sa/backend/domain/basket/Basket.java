@@ -7,7 +7,6 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import org.jmolecules.ddd.annotation.Entity;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -24,13 +23,4 @@ public class Basket {
     public void addItem(OrderedDish orderedDish) {
         basketItems.add(orderedDish);
     }
-
-//    public Basket(BasketId id, CustomerId customerId, UUID restaurantId, List<OrderedDish> basketItems) {
-//        this.id = id;
-//        this.customerId = customerId;
-//        this.restaurantId = restaurantId;
-//        this.basketItems = basketItems;
-//    }
-
-
 }

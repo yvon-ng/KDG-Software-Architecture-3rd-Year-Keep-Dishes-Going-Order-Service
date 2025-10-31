@@ -45,12 +45,12 @@
 }
 
 .dish-preparation-time span {
-    font-weight: 600; /* make the number stand out */
+    font-weight: 600;
     color: #222;
 }
 .dish-preparation-time::before {
-    content: "⏱ "; /* adds a clock icon */
-    color: #e67e22; /* accent color for the icon */
+    content: "⏱ ";
+    color: #e67e22;
     margin-right: 0.2rem;
 }
 
@@ -92,9 +92,7 @@
     top: 0;
     width: 320px; /* match margin space in dish-list */
     height: 100%;
-    background-color: white; /* match dish-card bg */
     border-left: 1px solid #ddd;
-    box-shadow: -2px 0 12px rgba(0, 0, 0, 0.08); /* subtle shadow like cards */
     padding: 1.5rem;
     overflow-y: auto;
     display: flex;
@@ -102,15 +100,12 @@
     animation: fadeInRight 0.4s ease forwards;
 }
 
-/* Basket Header */
 .basket-sidebar h2 {
     font-size: 1.25rem;
     font-weight: 600;
 }
 
-/* Basket Items List */
 #basket-items {
-    list-style: none;
     padding: 0;
     margin: 0;
     display: flex;
@@ -118,14 +113,8 @@
     gap: 0.75rem;
 }
 
-/* Single Basket Item */
 .basket-item {
     background-color: #f3f3f3;
-    border-radius: 12px;
-    padding: 0.75rem 1rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
     font-size: 1rem;
     transition: background-color 0.2s ease, transform 0.2s ease;
 }
@@ -136,7 +125,6 @@
     cursor: pointer;
 }
 
-/* Basket Footer */
 .basket-footer {
     margin-top: auto;
     margin-bottom: 50px;

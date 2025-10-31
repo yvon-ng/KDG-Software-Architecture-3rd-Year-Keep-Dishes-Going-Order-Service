@@ -14,6 +14,6 @@ public record OrderDto(
         List<OrderedDishDto> items
 ) {
     public static OrderDto fromDomain(Order order) {
-        return new OrderDto(order.getMoney().currency().getCurrencyCode().toString(), order.getMoney().amount() , order.getBasket().getBasketItems().stream().map(OrderedDishDto::fromDomain).toList());
+        return new OrderDto(order.getMoney().currency().getCurrencyCode(), order.getMoney().amount() , order.getBasket().getBasketItems().stream().map(OrderedDishDto::fromDomain).toList());
     }
 }
