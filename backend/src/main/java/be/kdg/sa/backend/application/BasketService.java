@@ -1,6 +1,7 @@
 package be.kdg.sa.backend.application;
 
 import be.kdg.sa.backend.NotFoundException;
+import be.kdg.sa.backend.api.basket.AddToBasketDto;
 import be.kdg.sa.backend.domain.basket.Basket;
 import be.kdg.sa.backend.domain.basket.BasketId;
 import be.kdg.sa.backend.domain.basket.BasketRepository;
@@ -10,6 +11,7 @@ import be.kdg.sa.backend.infrastructure.dish.ExternalMenuCatalog;
 import be.kdg.sa.backend.domain.order.OrderedDish;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -22,7 +24,7 @@ public class BasketService {
         this.menuService = menuService;
     }
 
-    public void addBasket(UUID guestId, UUID restaurantId) {
+    public void addBasket(UUID guestId, UUID restaurantId, List<AddToBasketDto> dishes) { //TODO check if prices are still the same
         CustomerId customerId = new CustomerId(guestId);
         BasketId basketId = new BasketId(UUID.randomUUID());
         Basket basket = new Basket(basketId, customerId, restaurantId);

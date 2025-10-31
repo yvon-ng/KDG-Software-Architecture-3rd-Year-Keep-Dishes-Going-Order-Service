@@ -8,9 +8,10 @@ const urlParams = new URLSearchParams(queryString);
 const restaurantId = urlParams.get("restaurantId")!;
 
 // Basket elements
-const basketSidebar = document.querySelector<HTMLDivElement>('#basket')!;
+// const basketSidebar = document.querySelector<HTMLDivElement>('#basket')!;
 const basketItemsList = document.querySelector<HTMLUListElement>('#basket-items')!;
 const basketTotal = document.querySelector<HTMLSpanElement>('#basket-total')!;
+const checkoutButton = document.querySelector<HTMLButtonElement>('#checkout-btn')!;
 
 let basket: { name: string; price: number }[] = [];
 
@@ -97,6 +98,23 @@ function renderBasket() {
 function removeFromBasket(index: number) {
     basket.splice(index, 1);
     renderBasket();
+}
+
+checkoutButton.addEventListener('click', () => {
+    handleCheckout();
+})
+
+function handleCheckout() {
+
+    window.location.href = `../../../src/pages/confirmOrder.html`;
+}
+
+export async function postBasket(){
+    const response = await fetch(SERVER_URL + `/api/menus/restaurant/${id}`); //TODO
+    if (response.ok) {
+        return response.json();
+    }
+    return Promise.resolve([]);
 }
 
 export async function getAndShowDishesOfRestaurant() {

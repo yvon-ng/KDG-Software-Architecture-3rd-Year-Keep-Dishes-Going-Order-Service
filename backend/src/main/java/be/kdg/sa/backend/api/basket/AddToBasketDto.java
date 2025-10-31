@@ -2,12 +2,10 @@ package be.kdg.sa.backend.api.basket;
 
 import org.jmolecules.ddd.annotation.ValueObject;
 
-import java.util.UUID;
+import java.math.BigDecimal;
 
 @ValueObject
-public record AddToBasketDto(UUID basketId,
-//                             UUID customerId,
-                             UUID restaurantId,
-                             String dishName,
-                             int quantity)
+public record AddToBasketDto(String dishName,
+                             int quantity,
+                             BigDecimal price)
 {}
