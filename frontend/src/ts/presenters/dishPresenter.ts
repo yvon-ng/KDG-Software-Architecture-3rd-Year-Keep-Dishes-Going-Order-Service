@@ -16,7 +16,8 @@ const checkoutButton = document.querySelector<HTMLButtonElement>('#checkout-btn'
 type BasketItem = {
     dishName: string;
     quantity: number;
-    price: number;
+    oldPrice: number;
+    currentPrice: number;
 };
 
 
@@ -86,7 +87,7 @@ function addToBasket(dishName: string, price: number) {
     if (existing) {
         existing.quantity++;
     } else {
-        basket.push({dishName, price, quantity: 1});
+        basket.push({dishName, quantity: 1, oldPrice: price, currentPrice: price});
     }
     renderBasket();
 }
@@ -101,11 +102,11 @@ function renderBasket() {
     basketItemsList.innerHTML = basket.map(item => `
         <li class="basket-item" data-dish-name="${item.dishName}">
             <span>${item.dishName} × ${item.quantity}</span>
-            <span>€ ${(item.price * item.quantity).toFixed(2)}</span>
+            <span>€ ${(item.currentPrice * item.quantity).toFixed(2)}</span>
         </li>
     `).join('');
 
-    const total = basket.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const total = basket.reduce((sum, item) => sum + item.currentPrice * item.quantity, 0);
     basketTotal.textContent = total.toFixed(2);
 
     document.querySelectorAll<HTMLLIElement>('.basket-item').forEach(itemEl => {

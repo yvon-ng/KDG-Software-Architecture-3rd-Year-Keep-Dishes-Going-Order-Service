@@ -7,6 +7,7 @@ const customerId = urlParams.get("customerId")!;
 const restaurantId = urlParams.get("restaurantId")!;
 
 const basketDiv = document.querySelector<HTMLDivElement>('#basket')!;
+const cancelButton = document.querySelector<HTMLButtonElement>('#cancel-order-btn')!;
 
 export async function fetchBasketByUserAndRestaurant(userId: string, restaurantID: string): Promise<Basket> {
     const response = await fetch(SERVER_URL + `/api/baskets/${userId}/${restaurantID}`);
@@ -15,7 +16,6 @@ export async function fetchBasketByUserAndRestaurant(userId: string, restaurantI
     }
     return { dishes: [] };
 }
-
 function showBasket(basket: Basket) {
 
     if (!basket.dishes || basket.dishes.length === 0) {
@@ -23,25 +23,47 @@ function showBasket(basket: Basket) {
         return;
     }
 
-    const total = basket.dishes.reduce((sum, dish) => sum + dish.price * dish.quantity, 0);
+    const total = basket.dishes.reduce((sum, dish) => sum + dish.currentPrice * dish.quantity, 0);
 
     basketDiv.innerHTML = `
         <ul class="basket-list">
-            ${basket.dishes.map(dish => `
-                <li class="basket-item">
-                    <span>${dish.dishName} × ${dish.quantity} <small>(€ ${dish.price.toFixed(2)} each)</small></span>
-                    <span>€ ${(dish.price * dish.quantity).toFixed(2)}</span>
-                </li>
-            `).join('')}
+            ${basket.dishes.map(dish => {
+        const priceChanged = dish.oldPrice !== dish.currentPrice;
+        return `
+                    <li class="basket-item">
+                        <span>${dish.dishName} × ${dish.quantity} 
+                            <small>
+                                ${priceChanged ? `<span class="price-old">€ ${dish.oldPrice.toFixed(2)}</span>` : ''}
+                                <span class="price-current ${priceChanged ? '' : 'no-change'}">€ ${dish.currentPrice.toFixed(2)} each</span>
+                            </small>
+                        </span>
+                        <span class="price-current ${priceChanged ? '' : 'no-change'}">€ ${(dish.currentPrice * dish.quantity).toFixed(2)}</span>
+                    </li>
+                `;
+    }).join('')}
         </ul>
         <p class="basket-total"><strong>Total:</strong> € ${total.toFixed(2)}</p>
     `;
 }
 
 
+async function deleteBasket() {
+    const response = await fetch(`${SERVER_URL}/api/baskets/${customerId}/${restaurantId}`, {
+        method: 'DELETE'
+    });
+
+    if (response.ok) {
+        window.location.href = `../../../src/pages/dishes.html?restaurantId=${restaurantId}`;
+    } else {
+        basketDiv.innerHTML = `<p class="text-danger">Failed to cancel your basket. Please try again.</p>`;
+    }
+}
+
+
 export async function getAndShowBasket() {
     const basket = await fetchBasketByUserAndRestaurant(customerId, restaurantId);
     showBasket(basket);
+    cancelButton.addEventListener('click', deleteBasket);
 }
 
 getAndShowBasket();

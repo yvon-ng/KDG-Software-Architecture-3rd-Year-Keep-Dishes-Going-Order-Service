@@ -41,4 +41,9 @@ public class DbBasketRepository implements BasketRepository {
     public Optional<Basket> getBasketByUserAndRestaurantBasket(CustomerId customerId, UUID restaurantId) {
         return jpaBasketRepository.findByCustomerIdAndRestaurantId(customerId.id(), restaurantId).map(JpaBasketEntity::toDomain);
     }
+
+    @Override
+    public void deleteBasket(BasketId basketId) {
+        jpaBasketRepository.deleteById(basketId.id());
+    }
 }

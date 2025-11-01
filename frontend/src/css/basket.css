@@ -88,3 +88,22 @@ h1 {
 #cancel-order-btn:hover {
     background-color: #959595;
 }
+
+.price {
+    font-weight: 600;
+}
+
+.price-old {
+    text-decoration: line-through;
+    color: gray;
+    margin-right: 0.5rem;
+}
+
+.price-current {
+    font-weight: 600;
+    color: red; /* will stand out if price changed */
+}
+
+.price-current.no-change {
+    color: black; /* normal color if price didn't change */
+}

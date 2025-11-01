@@ -1,7 +1,8 @@
 export interface BasketItem {
     dishName: string;
     quantity: number;
-    price: number;
+    oldPrice: number;
+    currentPrice: number;
 }
 
 export type Basket = {

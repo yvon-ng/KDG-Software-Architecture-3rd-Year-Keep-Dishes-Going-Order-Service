@@ -9,9 +9,18 @@ import java.math.BigDecimal;
 public record OrderedDishDto(
         String dishName,
         int quantity,
-        BigDecimal price
+        BigDecimal oldPrice,
+        BigDecimal currentPrice
 ) {
-    public static OrderedDishDto fromDomain(OrderedDish orderedDish) {
-        return new OrderedDishDto(orderedDish.getDishName(), orderedDish.getQuantity(), orderedDish.getPrice());
+    public static OrderedDishDto fromDomain(OrderedDish orderedDish, BigDecimal currentPrice) {
+        if (orderedDish.getPrice().compareTo(currentPrice) != 0) {
+            return new OrderedDishDto(
+                    orderedDish.getDishName(),
+                    orderedDish.getQuantity(),
+                    orderedDish.getPrice(),
+                    currentPrice
+            );
+        }
+        return new OrderedDishDto(orderedDish.getDishName(), orderedDish.getQuantity(), orderedDish.getPrice(), orderedDish.getPrice());
     }
 }
