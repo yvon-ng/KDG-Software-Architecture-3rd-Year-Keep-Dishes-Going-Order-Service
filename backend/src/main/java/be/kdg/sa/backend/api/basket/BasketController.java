@@ -1,6 +1,7 @@
 package be.kdg.sa.backend.api.basket;
 
 import be.kdg.sa.backend.application.BasketService;
+import be.kdg.sa.backend.domain.basket.Basket;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,19 +18,21 @@ public class BasketController{
     }
 
     @PostMapping
-    public ResponseEntity<BasketDto> addBasket(@RequestParam UUID customerId, @RequestParam UUID restaurantId, @RequestBody List<OrderedDishDto> dishes){
-        BasketDto basketDto = basketService.addBasket(customerId, restaurantId, dishes);  //TODO link to logged-in costumer instead of guest
-        return ResponseEntity.ok(basketDto);
+    public ResponseEntity<Basket> addBasket(@RequestParam UUID customerId, @RequestParam UUID restaurantId, @RequestBody List<OrderedDishDto> dishes){
+        Basket basket = basketService.addBasket(customerId, restaurantId, dishes);  //TODO link to logged-in costumer instead of guest
+        return ResponseEntity.ok(basket);
     }
-
-//    @PostMapping("/items")
-//    public void addToBasket(@RequestBody AddToBasketDto dto){ //TODO IMPLEMENT GETDISHES in resto app
-//         basketService.addToBasket(dto.basketId(), /*dto.customerId(),*/ dto.restaurantId(), dto.dishName(), dto.quantity());
-//    }
 
     @GetMapping("/{customerId}/{restaurantId}")
     public ResponseEntity<BasketDto> getBasket(@PathVariable UUID customerId, @PathVariable UUID restaurantId){
-        BasketDto basketDto = BasketDto.fromDomain(basketService.getBasketByUserAndRestaurant(customerId, restaurantId));
+        BasketDto basketDto = basketService.getBasketByUserAndRestaurant(customerId, restaurantId);
         return ResponseEntity.ok(basketDto);
     }
+
+    @DeleteMapping("/{customerId}/{restaurantId}")
+    public ResponseEntity<Void> deleteBasket(@PathVariable UUID customerId, @PathVariable UUID restaurantId){
+        basketService.deleteBasket(customerId, restaurantId);
+        return ResponseEntity.noContent().build();
+    }
+
 }

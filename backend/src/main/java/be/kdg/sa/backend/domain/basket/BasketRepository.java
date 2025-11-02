@@ -13,4 +13,6 @@ public interface BasketRepository {
     void save(Basket basket);
 
     Optional<Basket> getBasketByUserAndRestaurantBasket(CustomerId customerIdEntity, UUID restaurantId);
+
+    void deleteBasket(BasketId basketId);
 }
