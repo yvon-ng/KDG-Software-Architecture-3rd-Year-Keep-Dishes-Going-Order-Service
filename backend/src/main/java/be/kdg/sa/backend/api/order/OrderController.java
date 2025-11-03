@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 import java.util.Collection;
-import java.util.Currency;
 import java.util.List;
 import java.util.UUID;
 
@@ -30,18 +29,20 @@ public class OrderController {
         return orderService.getAllOrders();
     }
 
-//    @PostMapping
-//    ResponseEntity<OrderDto> placeOrder(@RequestBody AddOrderDto dto) {
-//        final Order order = orderService.addOrder(dto.restaurantId, dto.currency, dto.amount, dto.items);
-//        this.rabbitTemplate.convertAndSend(RabbitMQTopology.EXCHANGE_NAME, "order.placed.test", dto);
-//        return ResponseEntity.status(HttpStatus.CREATED).body(OrderDto.fromDomain(order));
-//    }
+    @PostMapping
+    ResponseEntity<OrderDto> placeOrder(@RequestBody AddOrderDto dto) {
+
+        final Order order = orderService.addOrder(dto.customerId, dto.restaurantId, dto.currency, dto.amount, dto.orderedDishes);
+        this.rabbitTemplate.convertAndSend(RabbitMQTopology.EXCHANGE_NAME, "order.placed", dto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(OrderDto.fromDomain(order));
+    }
 
     public record AddOrderDto(
             UUID restaurantId,
+            UUID customerId,
             String currency,
             BigDecimal amount,
-            List<OrderedDish> items
+            List<OrderedDishDto> orderedDishes
     ) {
     }
 }
