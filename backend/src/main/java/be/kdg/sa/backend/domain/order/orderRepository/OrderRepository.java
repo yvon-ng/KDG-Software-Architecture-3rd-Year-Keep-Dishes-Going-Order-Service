@@ -6,5 +6,5 @@ import java.util.Collection;
 
 public interface OrderRepository {
     Collection<Order> getAllOrders();
-    void addOrder(Order order);
+    Order addOrder(Order order);
 }

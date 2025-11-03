@@ -1,3 +1,8 @@
+### CREATE NEW BASKET
+POST http://localhost:8085/api/basket?restaurantId=a1111111-0000-0000-0000-000000000002&guestId=cccccccc-0000-0000-0000-000000000000
+Content-Type: application/json
+Accept: application/json
+
 ### ADD NEW ORDER
 POST http://localhost:8085/api/orders
 Content-Type: application/json
@@ -5,49 +10,19 @@ Accept: application/json
 
 {
   "restaurantId": "a1111111-0000-0000-0000-000000000002",
+  "customerId": "11111111-1111-1111-1111-111111111111",
   "status": "PLACED",
   "currency": "EUR",
-  "amount": 12.2,
-  "items": [
+  "amount": 41.50,
+  "orderedDishes": [
     {
-      "dishId": "d6666666-0000-0000-0000-000000000006",
-      "quantity": 2
+      "dishName": "Chicken Adobo",
+      "quantity": 2,
+      "oldPrice": 20.75,
+      "currentPrice": 20.75
     }
   ]
 }
-
-### CREATE NEW BASKET
-POST http://localhost:8085/api/basket?restaurantId=a1111111-0000-0000-0000-000000000002&guestId=cccccccc-0000-0000-0000-000000000000
-Content-Type: application/json
-Accept: application/json
-
-
-### ADD DISH TO BASKET
-POST http://localhost:8085/api/basket/items
-Content-Type: application/json
-Accept: application/json
-
-{
-  "basketId": "f75602ca-5309-47d5-9a32-6f683bd1216a",
-  "customerId": "",
-  "restaurantId": "",
-  "dishName": "Grilled Salmon",
-  "quantity": 2
-}
-
-### ADD DISH TO BASKET
-GET http://localhost:8085/api/dishes/restaurant/a1111111-0000-0000-0000-000000000001/Caesar%20Salad
-
-#Content-Type: application/json
-#Accept: application/json
-#
-#{
-#  "basketId": "f75602ca-5309-47d5-9a32-6f683bd1216a",
-#  "customerId": "",
-#  "restaurantId": "",
-#  "dishName": "Grilled Salmon",
-#  "quantity": 2
-#}
 
 ### GET MENUS OF RESTAURANT
 GET http://localhost:8085/api/menus/restaurant/a1111111-0000-0000-0000-000000000002

@@ -1,4 +1,4 @@
-package be.kdg.sa.backend.api.basket;
+package be.kdg.sa.backend.api.order;
 
 import be.kdg.sa.backend.domain.order.OrderedDish;
 import org.jmolecules.ddd.annotation.ValueObject;
@@ -22,5 +22,9 @@ public record OrderedDishDto(
             );
         }
         return new OrderedDishDto(orderedDish.getDishName(), orderedDish.getQuantity(), orderedDish.getPrice(), orderedDish.getPrice());
+    }
+
+    public OrderedDish toDomain() {
+        return new OrderedDish(dishName, quantity, currentPrice);
     }
 }

@@ -1,5 +1,6 @@
 package be.kdg.sa.backend.api.basket;
 
+import be.kdg.sa.backend.api.order.OrderedDishDto;
 import be.kdg.sa.backend.application.BasketService;
 import be.kdg.sa.backend.domain.basket.Basket;
 import org.springframework.http.ResponseEntity;
