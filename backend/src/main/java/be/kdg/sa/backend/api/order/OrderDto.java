@@ -1,7 +1,6 @@
 package be.kdg.sa.backend.api.order;
 
 import be.kdg.sa.backend.api.basket.BasketDto;
-import be.kdg.sa.backend.domain.basket.Basket;
 import be.kdg.sa.backend.domain.order.Order;
 import org.jmolecules.ddd.annotation.ValueObject;
 

@@ -23,7 +23,7 @@ public class BasketService {
     private final BasketRepository basketRepository;
     private final MenuService menuService;
 
-    public BasketService(BasketRepository basketRepository, ExternalMenuCatalog externalMenuCatalog, MenuService menuService) {
+    public BasketService(BasketRepository basketRepository, MenuService menuService) {
         this.basketRepository = basketRepository;
         this.menuService = menuService;
     }

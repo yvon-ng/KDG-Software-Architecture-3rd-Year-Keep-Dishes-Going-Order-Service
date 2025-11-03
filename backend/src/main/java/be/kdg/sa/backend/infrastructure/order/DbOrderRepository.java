@@ -7,7 +7,6 @@ import be.kdg.sa.backend.infrastructure.order.jpa.JpaOrderRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.Collection;
-import java.util.Optional;
 
 @Repository
 public class DbOrderRepository implements OrderRepository {

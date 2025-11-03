@@ -2,7 +2,6 @@ package be.kdg.sa.backend.application;
 
 import be.kdg.sa.backend.api.order.OrderedDishDto;
 import be.kdg.sa.backend.domain.basket.Basket;
-import be.kdg.sa.backend.domain.basket.BasketId;
 import be.kdg.sa.backend.domain.costumer.CustomerId;
 import be.kdg.sa.backend.domain.order.*;
 import be.kdg.sa.backend.domain.order.orderRepository.OrderRepository;
@@ -18,8 +17,8 @@ import java.util.UUID;
 
 @Service
 public class OrderService {
-    private OrderRepository dbOrderRepository;
-    private BasketService basketService;
+    private final OrderRepository dbOrderRepository;
+    private final BasketService basketService;
 
     public OrderService(OrderRepository orderRepository, BasketService basketService) {
         this.dbOrderRepository = orderRepository;
