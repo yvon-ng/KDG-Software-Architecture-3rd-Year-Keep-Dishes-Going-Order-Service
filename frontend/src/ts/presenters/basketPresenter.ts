@@ -14,20 +14,20 @@ export async function fetchBasketByUserAndRestaurant(userId: string, restaurantI
     if (response.ok) {
         return response.json();
     }
-    return { dishes: [] };
+    return { basketItems: [] };
 }
 function showBasket(basket: Basket) {
 
-    if (!basket.dishes || basket.dishes.length === 0) {
+    if (!basket.basketItems || basket.basketItems.length === 0) {
         basketDiv.innerHTML = `<p class="text-muted">Your basket is empty.</p>`;
         return;
     }
 
-    const total = basket.dishes.reduce((sum, dish) => sum + dish.currentPrice * dish.quantity, 0);
+    const total = basket.basketItems.reduce((sum, dish) => sum + dish.currentPrice * dish.quantity, 0);
 
     basketDiv.innerHTML = `
         <ul class="basket-list">
-            ${basket.dishes.map(dish => {
+            ${basket.basketItems.map(dish => {
         const priceChanged = dish.oldPrice !== dish.currentPrice;
         return `
                     <li class="basket-item">

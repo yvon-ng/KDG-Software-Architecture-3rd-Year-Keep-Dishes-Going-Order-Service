@@ -6,5 +6,5 @@ export interface BasketItem {
 }
 
 export type Basket = {
-    dishes: BasketItem[]
+    basketItems: BasketItem[]
 }
