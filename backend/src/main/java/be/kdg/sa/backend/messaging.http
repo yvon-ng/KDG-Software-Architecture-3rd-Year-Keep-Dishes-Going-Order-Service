@@ -1,7 +1,16 @@
 ### CREATE NEW BASKET
-POST http://localhost:8085/api/basket?restaurantId=a1111111-0000-0000-0000-000000000002&guestId=cccccccc-0000-0000-0000-000000000000
+POST http://localhost:8085/api/baskets?restaurantId=a1111111-0000-0000-0000-000000000001&customerId=cccccccc-0000-0000-0000-000000000000
 Content-Type: application/json
 Accept: application/json
+
+[
+  {
+    "dishName": "Chicken Adobo",
+    "quantity": 2,
+    "oldPrice": 20.75,
+    "currentPrice": 20.75
+  }
+]
 
 ### ADD NEW ORDER
 POST http://localhost:8085/api/orders
@@ -23,6 +32,35 @@ Accept: application/json
     }
   ]
 }
+
+### DEMO --- ADD NEW ORDER WITH MULTIPLE DISHES
+POST http://localhost:8085/api/orders
+Content-Type: application/json
+Accept: application/json
+
+{
+  "restaurantId": "a1111111-0000-0000-0000-000000000001",
+  "customerId": "11111111-1111-1111-1111-111111111111",
+  "status": "PLACED",
+  "currency": "EUR",
+  "amount": 34.55,
+  "orderedDishes": [
+    {
+      "dishName": "Chocolate Lava Cake",
+      "quantity": 2,
+      "oldPrice": 7.9,
+      "currentPrice": 7.9
+    },
+    {
+      "dishName": "Grilled Salmon",
+      "quantity": 1,
+      "oldPrice": 18.75,
+      "currentPrice": 18.75
+    }
+  ]
+}
+
+
 
 ### GET MENUS OF RESTAURANT
 GET http://localhost:8085/api/menus/restaurant/a1111111-0000-0000-0000-000000000002

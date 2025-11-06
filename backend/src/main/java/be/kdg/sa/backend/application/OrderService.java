@@ -29,13 +29,13 @@ public class OrderService {
         return dbOrderRepository.getAllOrders();
     }
 
-    public Order addOrder(UUID customerId, UUID restaurantId, String currency, BigDecimal amount, List<OrderedDishDto> orderedDishes) {
+    public Order addOrder(UUID customerId, UUID restaurantId, String currency, BigDecimal amount) {
         OrderId orderId = new OrderId(UUID.randomUUID());
         CustomerId customerIdEntity = new CustomerId(customerId);
         Timestamp time = Timestamp.from(Instant.now());
         Money money = new Money(Currency.getInstance(currency), amount);
 
-        Basket basket = basketService.getBasketByOrderedDishesAndCustomer(customerId, orderedDishes.stream().map(dish -> new OrderedDish(dish.dishName(), dish.quantity(), dish.currentPrice())).toList());
+        Basket basket = basketService.getBasketByOrderedDishesAndCustomer(customerId, restaurantId);
         Order order = new Order(orderId, restaurantId, customerIdEntity,time, OrderStatus.PLACED, money, basket);
 
         return dbOrderRepository.addOrder(order);

@@ -1,9 +1,6 @@
 package be.kdg.sa.backend.domain.basket;
 
 import be.kdg.sa.backend.domain.costumer.CustomerId;
-import be.kdg.sa.backend.domain.order.OrderedDish;
-
-import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -18,5 +15,5 @@ public interface BasketRepository {
 
     void deleteBasket(BasketId basketId);
 
-    Optional<Basket> getBasketByOrderedDishesAndCustomer(CustomerId customerId, List<OrderedDish> orderedDishes);
+    Optional<Basket> getBasketByCustomerAndRestaurant(CustomerId customerId, UUID restaurantId);
 }

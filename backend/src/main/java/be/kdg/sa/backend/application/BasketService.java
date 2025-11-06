@@ -9,7 +9,6 @@ import be.kdg.sa.backend.domain.basket.BasketRepository;
 import be.kdg.sa.backend.domain.costumer.CustomerId;
 import be.kdg.sa.backend.domain.menu.Dish;
 import be.kdg.sa.backend.domain.menu.Menu;
-import be.kdg.sa.backend.infrastructure.menu.ExternalMenuCatalog;
 import be.kdg.sa.backend.domain.order.OrderedDish;
 import org.springframework.stereotype.Service;
 
@@ -86,8 +85,8 @@ public class BasketService {
         basketRepository.deleteBasket(basket.getId());
     }
 
-    public Basket getBasketByOrderedDishesAndCustomer(UUID id, List<OrderedDish> orderedDishes) {
+    public Basket getBasketByOrderedDishesAndCustomer(UUID id, UUID restaurantId) {
         CustomerId customerId = new CustomerId(id);
-        return basketRepository.getBasketByOrderedDishesAndCustomer(customerId, orderedDishes).orElseThrow(() -> new NotFoundException("Basket not found with customerId: '" + id + "' and orderedDishes: " + orderedDishes));
+        return basketRepository.getBasketByCustomerAndRestaurant(customerId, restaurantId).orElseThrow(() -> new NotFoundException("Basket not found with customerId: '" + id + "' and restaurantId: " + restaurantId));
     }
 }
